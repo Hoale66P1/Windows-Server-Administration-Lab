@@ -1,29 +1,29 @@
-# Enterprise Windows Server Administration & Active Directory Lab
+# Hệ thống Quản trị Doanh nghiệp Windows Server & Active Directory Lab
 
 ![Windows Server](https://img.shields.io/badge/Windows_Server-2022-0078D4?logo=windows&logoColor=white)
 ![Active Directory](https://img.shields.io/badge/Active_Directory-Domain_Services-0078D4)
 ![VMware](https://img.shields.io/badge/Virtualization-VMware_Workstation-607078?logo=vmware&logoColor=white)
 ![Security](https://img.shields.io/badge/Security-Hardened-green)
 
-A production-simulated corporate network environment demonstrating enterprise-level **System Administration**, **Identity & Access Management (IAM)**, and **Infrastructure Security** using Windows Server 2022 and Active Directory Domain Services.
+Mô phỏng môi trường mạng doanh nghiệp thực tế, thể hiện kỹ năng chuyên sâu về **Quản trị Hệ thống (System Admin)**, **Quản lý Định danh & Truy cập (IAM)**, và **Bảo mật Hạ tầng** trên nền tảng Windows Server 2022 và Active Directory Domain Services.
 
 ---
 
-## Project Overview
+## Tổng quan Dự án
 
-This project replicates a real-world enterprise IT infrastructure, showcasing hands-on expertise in:
+Dự án này tái hiện hạ tầng CNTT chuẩn doanh nghiệp, chứng minh năng lực thực tế trong các lĩnh vực:
 
-* **Domain Controller Administration** - Deployed and configured Windows Server 2022 as the primary Domain Controller (DC01) for the `lab.local` domain
-* **Active Directory Management** - Designed hierarchical Organizational Unit (OU) structure and managed user lifecycle operations
-* **Group Policy Enforcement** - Implemented centralized security policies and automated system configurations across domain-joined devices
-* **Access Control & Security Hardening** - Enforced role-based permissions using NTFS and configured security monitoring systems
-* **Business Continuity** - Established automated backup strategies with disaster recovery capabilities
+* **Quản trị Domain Controller** - Triển khai và cấu hình Windows Server 2022 làm Domain Controller chính (DC01) cho miền `lab.local`.
+* **Quản lý Active Directory** - Thiết kế cấu trúc Đơn vị Tổ chức (OU) phân cấp và quản lý vòng đời tài khoản người dùng.
+* **Thực thi Group Policy (GPO)** - Áp dụng chính sách bảo mật tập trung và tự động hóa cấu hình hệ thống trên toàn miền.
+* **Kiểm soát Truy cập & Gia cố Bảo mật** - Phân quyền chi tiết dựa trên vai trò (RBAC) với NTFS và thiết lập hệ thống giám sát an ninh.
+* **Đảm bảo Hoạt động Liên tục (BCP)** - Xây dựng chiến lược sao lưu tự động và khả năng phục hồi sau thảm họa.
 
-**Use Case:** This lab environment simulates IT operations for a multi-department organization, demonstrating skills essential for a **System Administrator Intern** role.
+**Mục tiêu:** Môi trường Lab này mô phỏng hoạt động IT cho một tổ chức đa phòng ban, thể hiện các kỹ năng cốt lõi cho vị trí **Thực tập sinh Quản trị Hệ thống (System Administrator Intern)**.
 
 ---
 
-## Network Topology
+## Sơ đồ Mạng (Topology)
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -45,136 +45,119 @@ This project replicates a real-world enterprise IT infrastructure, showcasing ha
 
 ---
 
-## Key Implementations
+## Các Hạng mục Triển khai Chính
 
-### Infrastructure & Virtualization
+### Hạ tầng & Ảo hóa (Infrastructure & Virtualization)
 
-**Deployed VMware Workstation Pro** as the hypervisor platform for isolated lab environment
+* **Triển khai VMware Workstation Pro** làm nền tảng ảo hóa cho môi trường Lab cô lập.
+* **Cài đặt Windows Server 2022** và cấu hình vai trò Domain Controller.
+* **Thiết lập Mạng NAT** với IP tĩnh cho máy chủ để đảm bảo ổn định dịch vụ và phân giải DNS.
+* **Gia nhập Domain (Domain Join)** cho máy trạm Windows 10 Enterprise vào miền `lab.local`.
 
-**Provisioned Windows Server 2022** with Domain Controller role installation and configuration
+### Quản lý Định danh & Truy cập (IAM)
 
-**Configured NAT Networking** with static IP assignment for server stability and DNS resolver setup
+* **Cài đặt Active Directory Domain Services (AD DS)** và nâng cấp máy chủ lên Domain Controller.
+* **Thiết kế Đơn vị Tổ chức (OUs):**
+    * `IT-Department` - Dành cho nhân viên kỹ thuật với quyền hạn nâng cao.
+    * `HR-Department` - Dành cho nhân sự với quyền truy cập hạn chế.
+* **Tạo tài khoản người dùng miền** và gán vào các nhóm chức năng tương ứng (ví dụ: `hoa.le@lab.local`).
+* **Phân quyền chi tiết** dựa trên vai trò nghiệp vụ và nguyên tắc đặc quyền tối thiểu (Least Privilege).
 
-**Domain-joined Windows 10 Enterprise** client to the `lab.local` Active Directory domain
+### Group Policy (GPO) & Quản lý Tập trung
 
-### Identity & Access Management (IAM)
+* **Thực thi chính sách gia cố bảo mật (Security Hardening):**
+    * Chặn truy cập ổ C: để ngăn chặn thay đổi hệ thống trái phép.
+    * Hạn chế truy cập Control Panel và các công cụ quản trị.
+* **Tự động hóa ánh xạ ổ đĩa (Drive Mapping):**
+    * Tự động map ổ đĩa mạng Z: tới thư mục chia sẻ của phòng ban thông qua Logon Script.
+* **Thiết lập yêu cầu độ phức tạp mật khẩu:**
+    * Mật khẩu tối thiểu 8 ký tự, bắt buộc ký tự đặc biệt/số.
+    * Chính sách khóa tài khoản (Account Lockout) sau nhiều lần đăng nhập sai.
+* **Áp dụng kế thừa GPO** (Inheritance) xuyên suốt các cấp OU.
 
-**Installed Active Directory Domain Services (AD DS)** and promoted server to Domain Controller
+### Quản lý File Server & Lưu trữ
 
-**Designed Organizational Units (OUs):**
-   * `IT-Department` - Technical staff with elevated privileges
-   * `HR-Department` - Human resources personnel with restricted access
+* **Cấu hình thư mục chia sẻ (Shared Folders)** cho dữ liệu phòng ban:
+    * `\\DC01\IT-Share` - Tài nguyên phòng IT.
+    * `\\DC01\HR-Share` - Tài liệu phòng HR.
+* **Thực thi phân quyền NTFS** với kiểm soát truy cập dựa trên vai trò:
+    * Phòng IT: Quyền Đọc/Ghi (Read/Write) trên IT-Share.
+    * Phòng HR: Chỉ đọc (Read-only) trên HR-Share.
+    * Cô lập dữ liệu giữa các phòng ban để ngăn chặn rò rỉ thông tin.
 
-**Created domain user accounts** with department-specific group memberships (e.g., `hoa.le@lab.local`)
+### Sao lưu & Khôi phục Thảm họa (Backup & Disaster Recovery)
 
-**Assigned granular permissions** based on business roles and least privilege principle
+* **Triển khai Windows Server Backup** để bảo vệ dữ liệu và duy trì hoạt động kinh doanh.
+* **Lập lịch sao lưu tự động hàng ngày:**
+    * Sao lưu toàn bộ trạng thái hệ thống (System State).
+    * Sao lưu Bare Metal Recovery (BMR) để phục hồi hoàn toàn phần cứng.
+* **Cấu hình chính sách lưu trữ (Retention Policy)** duy trì bản sao lưu trong 7 ngày.
+* **Thử nghiệm quy trình khôi phục** để kiểm chứng tính toàn vẹn của bản sao lưu.
 
-### Group Policy Objects (GPO) & Centralized Management
+### Giám sát An ninh & Kiểm toán (Auditing)
 
-**Enforced security hardening policies:**
-   * Blocked access to C: Drive to prevent unauthorized system modifications
-   * Restricted access to Control Panel and system utilities
-
-**Automated drive mapping:**
-   * Configured automatic Z: drive mapping to department shared folders via logon scripts
-
-**Implemented password complexity requirements:**
-   * Minimum 8 characters with complexity enforcement
-   * Account lockout policy after failed login attempts
-
-**Applied GPO inheritance** across Organizational Units for policy propagation
-
-### File Server & Storage Management
-
-**Configured shared folders** for departmental data storage:
-   * `\\DC01\IT-Share` - IT Department resources
-   * `\\DC01\HR-Share` - HR Department documents
-
-**Enforced NTFS permissions** with role-based access control:
-   * IT Department: Read/Write access to IT-Share
-   * HR Department: Read-only access to HR-Share
-   * Cross-department isolation to prevent data leakage
-
-**Mapped network drives** automatically via Group Policy for seamless user experience
-
-### Backup & Disaster Recovery
-
-**Deployed Windows Server Backup** for data protection and business continuity
-
-**Scheduled automated daily backups:**
-   * Full system state backup
-   * Bare Metal Recovery (BMR) backup for complete system restoration
-
-**Configured backup retention policy** to maintain 7-day recovery window
-
-**Tested recovery procedures** to validate backup integrity and restoration capabilities
-
-### Security Monitoring & Auditing
-
-**Enabled advanced auditing** via Group Policy:
-   * Account logon/logoff events
-   * Failed authentication attempts
-   * Privileged user activity
-
-**Monitored Event Viewer Security Logs** for suspicious activities:
-   * Event ID 4625 (Failed login attempts)
-   * Event ID 4740 (Account lockout events)
-
-**Configured log retention** for compliance and forensic investigation
+* **Kích hoạt kiểm toán nâng cao (Advanced Auditing)** qua Group Policy:
+    * Sự kiện đăng nhập/đăng xuất (Logon/Logoff).
+    * Các lần xác thực thất bại.
+    * Hoạt động của người dùng đặc quyền (Admin).
+* **Giám sát Nhật ký An ninh (Security Logs)** trong Event Viewer để phát hiện hành vi đáng ngờ:
+    * Event ID 4625 (Đăng nhập thất bại).
+    * Event ID 4740 (Tài khoản bị khóa).
 
 ---
 
-## Security & Hardening
+## Bảo mật & Gia cố Hệ thống (Security Hardening)
 
-This lab implements defense-in-depth security strategies:
+Môi trường Lab áp dụng chiến lược phòng thủ chiều sâu (Defense-in-Depth):
 
-| Security Control | Implementation | Purpose |
+| Cơ chế Kiểm soát | Triển khai | Mục đích |
 |---|---|---|
-| **Domain Isolation** | Active Directory domain boundaries | Network segmentation and access control |
-| **Least Privilege** | NTFS permissions + AD groups | Minimize blast radius of compromised accounts |
-| **System Protection** | GPO blocking C: drive access | Prevent malware execution and unauthorized changes |
-| **Password Enforcement** | Complexity policies via GPO | Reduce credential-based attacks |
-| **Audit Logging** | Security event monitoring | Detect and investigate security incidents |
-| **Backup Strategy** | Automated daily backups | Ensure business continuity and disaster recovery |
-| **Network Security** | NAT isolation + DNS control | Contain lateral movement in simulated breaches |
+| **Domain Isolation** | Active Directory Domain | Phân đoạn mạng và kiểm soát truy cập biên. |
+| **Least Privilege** | NTFS Permissions + AD Groups | Giảm thiểu rủi ro khi tài khoản bị xâm nhập. |
+| **System Protection** | GPO chặn ổ đĩa C: | Ngăn chặn thực thi mã độc và thay đổi hệ thống. |
+| **Password Policy** | GPO độ phức tạp mật khẩu | Giảm thiểu tấn công dò đoán mật khẩu (Brute-force). |
+| **Audit Logging** | Giám sát sự kiện an ninh | Phát hiện và điều tra sự cố bảo mật. |
+| **Backup Strategy** | Sao lưu tự động hàng ngày | Đảm bảo tính liên tục và khả năng phục hồi dữ liệu. |
 
 ---
 
-## Lab Evidence & Screenshots
+## Hình ảnh & Bằng chứng Thực tế (Lab Evidence)
 
-### Active Directory Configuration
-*Organizational Unit structure with IT and HR departments*
+*Phần này dành để chèn ảnh chụp màn hình (Screenshots) minh họa*
 
-### Group Policy Implementation
-*Security policies blocking C: drive and enforcing password complexity*
+### Cấu hình Active Directory
+*(Hình ảnh cấu trúc OU với phòng IT và HR)*
 
-### Shared Folder Access Control
-*Role-based access control for departmental data*
+### Triển khai Group Policy
+*(Hình ảnh chính sách chặn ổ C: và yêu cầu mật khẩu)*
 
-### Backup & Recovery
-*Scheduled backup configuration with bare metal recovery*
+### Kiểm soát Truy cập Thư mục Chia sẻ
+*(Hình ảnh phân quyền Role-based cho dữ liệu phòng ban)*
 
-### Security Monitoring
-*Event Viewer showing audited failed authentication attempts*
+### Sao lưu & Khôi phục
+*(Hình ảnh lịch trình Backup và trạng thái thành công)*
 
----
-
-## Technical Skills Demonstrated
-
-* **Windows Server Administration** - Domain Controller deployment, role configuration, system management
-* **Active Directory Services** - OU design, user/group management, domain operations
-* **Group Policy Management** - Security hardening, automation, centralized configuration
-* **Identity & Access Management** - RBAC implementation, permission auditing, least privilege
-* **Storage & File Services** - Share configuration, NTFS permissions, network drive mapping
-* **Backup & Recovery** - Disaster recovery planning, automated backup, BMR testing
-* **Security Operations** - Event log analysis, audit policy configuration, threat detection
-* **Virtualization** - VMware Workstation management, network configuration, resource allocation
+### Giám sát An ninh
+*(Hình ảnh Event Viewer hiển thị log đăng nhập thất bại)*
 
 ---
 
-## Lab Environment Specifications
+## Kỹ năng Kỹ thuật Đạt được
 
-| Component | Configuration |
+* **Quản trị Windows Server** - Triển khai Domain Controller, cấu hình vai trò, quản lý hệ thống.
+* **Dịch vụ Active Directory** - Thiết kế OU, quản lý User/Group, vận hành miền.
+* **Quản lý Group Policy** - Gia cố bảo mật, tự động hóa, cấu hình tập trung.
+* **Quản lý Định danh & Truy cập** - Triển khai RBAC, kiểm toán quyền hạn, nguyên tắc đặc quyền tối thiểu.
+* **Dịch vụ Lưu trữ & File** - Cấu hình Share, phân quyền NTFS, Map ổ đĩa mạng.
+* **Sao lưu & Khôi phục** - Lập kế hoạch DR, sao lưu tự động, kiểm thử BMR.
+* **Vận hành An ninh** - Phân tích Event Log, cấu hình chính sách kiểm toán, phát hiện mối đe dọa.
+* **Ảo hóa** - Quản lý VMware Workstation, cấu hình mạng ảo, phân bổ tài nguyên.
+
+---
+
+## Thông số Kỹ thuật Môi trường Lab
+
+| Thành phần | Cấu hình |
 |---|---|
 | **Hypervisor** | VMware Workstation Pro 17.x |
 | **Server OS** | Windows Server 2022 Standard |
@@ -183,41 +166,39 @@ This lab implements defense-in-depth security strategies:
 | **Domain Controller** | DC01 (192.168.X.10) |
 | **AD Functional Level** | Windows Server 2016 |
 | **Network Mode** | NAT (Private Network) |
-| **DNS** | Hosted on DC01 |
-| **Backup Target** | External storage volume |
+| **DNS** | Tích hợp trên DC01 |
 
 ---
 
-## Learning Outcomes
+## Kết quả Học tập
 
-This hands-on lab project provided practical experience in:
+Dự án thực hành này đã cung cấp kinh nghiệm thực tế trong việc:
 
-1. **Enterprise Infrastructure Design** - Planning and implementing scalable Active Directory architecture
-2. **Security-First Operations** - Applying industry best practices for access control and hardening
-3. **Automation & Efficiency** - Reducing administrative overhead with Group Policy and scripting
-4. **Troubleshooting & Diagnostics** - Using Event Viewer and logs to identify and resolve issues
-5. **Business Continuity Planning** - Understanding backup strategies critical for production environments
-
----
-
-## Notes
-
-* This is a **lab environment** designed for learning and skill demonstration purposes
-* Security configurations follow Microsoft best practices and CIS Benchmarks
-* All credentials and network configurations are isolated within VMware NAT network
-* Future enhancements may include PowerShell automation, DHCP/WSUS services, and multi-site AD replication
+1. **Thiết kế Hạ tầng Doanh nghiệp** - Lên kế hoạch và triển khai kiến trúc Active Directory mở rộng.
+2. **Vận hành Ưu tiên Bảo mật** - Áp dụng các tiêu chuẩn an ninh tốt nhất (Best Practices) vào kiểm soát truy cập.
+3. **Tự động hóa & Hiệu quả** - Giảm thiểu thao tác thủ công thông qua Group Policy và Scripting.
+4. **Xử lý Sự cố & Chẩn đoán** - Sử dụng Event Viewer và Log để xác định và giải quyết vấn đề.
+5. **Lập kế hoạch Kinh doanh Liên tục** - Hiểu rõ tầm quan trọng của chiến lược sao lưu trong môi trường Production.
 
 ---
 
-## Author
+## Ghi chú
+
+* Đây là **môi trường Lab** được thiết kế cho mục đích học tập và chứng minh kỹ năng.
+* Các cấu hình bảo mật tuân theo khuyến nghị của Microsoft và CIS Benchmarks.
+* Tất cả thông tin đăng nhập và cấu hình mạng được cô lập hoàn toàn trong mạng NAT của VMware.
+
+---
+
+## Tác giả
 
 **Hoa Le**
 * GitHub: https://github.com/Hoale66P1
-* Position Target: System Administrator Intern
-* Focus Areas: Windows Server | Active Directory | Infrastructure Security
+* Mục tiêu: System Administrator Intern
+* Trọng tâm: Windows Server | Active Directory | Infrastructure Security
 
 ---
 
-## License
+## Giấy phép
 
-This project is for educational and demonstration purposes.
+Dự án này phục vụ mục đích giáo dục và demo.

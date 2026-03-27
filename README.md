@@ -121,27 +121,6 @@ Môi trường Lab áp dụng chiến lược phòng thủ chiều sâu (Defense
 
 ---
 
-## Hình ảnh & Bằng chứng Thực tế (Lab Evidence)
-
-*Phần này dành để chèn ảnh chụp màn hình (Screenshots) minh họa*
-
-### Cấu hình Active Directory
-*(Hình ảnh cấu trúc OU với phòng IT và HR)*
-
-### Triển khai Group Policy
-*(Hình ảnh chính sách chặn ổ C: và yêu cầu mật khẩu)*
-
-### Kiểm soát Truy cập Thư mục Chia sẻ
-*(Hình ảnh phân quyền Role-based cho dữ liệu phòng ban)*
-
-### Sao lưu & Khôi phục
-*(Hình ảnh lịch trình Backup và trạng thái thành công)*
-
-### Giám sát An ninh
-*(Hình ảnh Event Viewer hiển thị log đăng nhập thất bại)*
-
----
-
 ## Kỹ năng Kỹ thuật Đạt được
 
 * **Quản trị Windows Server** - Triển khai Domain Controller, cấu hình vai trò, quản lý hệ thống.
